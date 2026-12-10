@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { PartyPopper, Sparkles } from "lucide-react";
 import { TIMEZONE } from "@/lib/event";
+import { ChristmasHat } from "./ChristmasHat";
 
 /**
  * before : more than one calendar day to go
@@ -147,12 +148,19 @@ export function Countdown({ iso }: { iso: string }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className={`rounded-lg border bg-black/30 px-2 py-4 text-center text-ivory shadow-card backdrop-blur-md ${
+            className={`relative rounded-lg border bg-black/30 px-2 py-4 text-center text-ivory shadow-card backdrop-blur-md ${
               isToday
                 ? "border-gold shadow-[0_0_28px_color-mix(in_oklab,var(--gold)_55%,transparent)]"
                 : "border-ivory/30"
             }`}
           >
+            {/* Santa hat on the first card ("Days") */}
+            {i === 0 && (
+              <ChristmasHat
+                size={44}
+                className="pointer-events-none absolute -left-3 -top-5 -rotate-[18deg] drop-shadow-md sm:-left-4 sm:-top-7 sm:h-14 sm:w-14"
+              />
+            )}
             <div className="font-display text-3xl tabular-nums text-ivory sm:text-5xl">
               {v == null ? (
                 "–"

@@ -5,6 +5,7 @@ import { Typewriter } from "./Motion";
 import { Flourish } from "./Ornament";
 import { VideoBackground } from "./VideoBackground";
 import { HeroTopBar } from "./HeroTopBar";
+import { ChristmasHat } from "./ChristmasHat";
 
 /** How long the closed curtain is shown before it opens by itself (ms). */
 const AUTO_OPEN_DELAY = 1800;
@@ -125,7 +126,19 @@ export function Hero({ settings }: { settings?: EventSettings | undefined }) {
         instead of finishing hidden behind it.
       */}
       <div key={open ? "open" : "closed"} className="relative z-10 px-6 text-center text-ivory">
-        <p className="fade-up font-script text-6xl text-gold-gradient sm:text-8xl">{monogram}</p>
+        <div className="fade-up relative mx-auto w-fit">
+          <p className="font-script text-6xl text-gold-gradient sm:text-8xl">{monogram}</p>
+          {/* Santa hat perched on the top-left of the monogram */}
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-4 -top-5 block -rotate-[18deg] sm:-left-7 sm:-top-9"
+            style={{ transformOrigin: "70% 90%" }}
+            animate={reduce ? undefined : { rotate: [-18, -12, -18] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChristmasHat size={72} className="h-12 w-12 drop-shadow-lg sm:h-[72px] sm:w-[72px]" />
+          </motion.span>
+        </div>
         <p className="fade-up mt-6 text-xs uppercase tracking-[0.5em] text-beige [animation-delay:.2s]">
           <Typewriter text="It's Time to Ululate" />
         </p>
