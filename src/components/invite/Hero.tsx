@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { EventSettings } from "@/lib/event";
+import { isEventOver, type EventSettings } from "@/lib/event";
 import { motion, useReducedMotion, type MotionStyle } from "framer-motion";
 import { Typewriter } from "./Motion";
 import { Flourish } from "./Ornament";
@@ -98,6 +98,7 @@ function Curtain({ open, monogram, onOpen, onDone }: CurtainProps) {
 
 export function Hero({ settings }: { settings?: EventSettings | undefined }) {
   const reduce = useReducedMotion();
+  const over = isEventOver(settings?.event_datetime);
   const monogram = settings?.monogram ?? "H & M";
 
   const [open, setOpen] = useState(false);
@@ -140,7 +141,7 @@ export function Hero({ settings }: { settings?: EventSettings | undefined }) {
           </motion.span>
         </div>
         <p className="fade-up mt-6 text-xs uppercase tracking-[0.5em] text-beige [animation-delay:.2s]">
-          <Typewriter text="It's Time to Ululate" />
+          <Typewriter text={over ? "We Ululated!" : "It's Time to Ululate"} />
         </p>
         <h1 className="fade-up mt-4 text-4xl font-light leading-tight sm:text-6xl [animation-delay:.35s]">
           {settings?.couple_names ?? "Hlonipha & Mcdon"}'s
@@ -167,8 +168,9 @@ export function Hero({ settings }: { settings?: EventSettings | undefined }) {
             whileTap={{ scale: 0.95 }}
             className="btn-shine pulse-ring min-w-44 rounded-full border border-gold bg-gold px-8 py-3 text-sm uppercase tracking-[0.2em] text-ivory"
           >
-            View Invitation
+            {over ? "Relive the Day" : "View Invitation"}
           </motion.a>
+          {!over && (
           <motion.a
             href="#rsvp"
             whileHover={{
@@ -180,6 +182,7 @@ export function Hero({ settings }: { settings?: EventSettings | undefined }) {
           >
             RSVP Now
           </motion.a>
+          )}
         </motion.div>
       </div>
       <div className="pattern-band absolute bottom-0 left-0 right-0 opacity-80" />

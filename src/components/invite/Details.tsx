@@ -1,5 +1,5 @@
 import { CalendarDays, CalendarPlus, Clock, MapPin, Shirt, Phone, Navigation } from "lucide-react";
-import { formatEventDate, mapsUrl, type EventSettings } from "@/lib/event";
+import { formatEventDate, isEventOver, mapsUrl, type EventSettings } from "@/lib/event";
 import { downloadCalendarInvite } from "@/lib/calendar";
 import { Countdown } from "./Countdown";
 import { VoteDayBanner } from "./VoteDayBanner";
@@ -9,13 +9,16 @@ import { FadeIn, Typewriter } from "./Motion";
 
 export function Details({ settings }: { settings: EventSettings }) {
   const { date, time } = formatEventDate(settings.event_datetime);
-  const items = [
+  const over = isEventOver(settings.event_datetime);
+  const allItems = [
     { icon: CalendarDays, label: "Date", value: date },
     { icon: Clock, label: "Time", value: time },
     { icon: MapPin, label: "Venue", value: settings.venue },
     { icon: Shirt, label: "Dress code", value: settings.dress_code },
     { icon: Phone, label: "RSVP contact", value: settings.rsvp_contact, href: `tel:${settings.rsvp_contact.replace(/\s/g, "")}` },
   ];
+  // Once it is over, RSVP contact is no longer needed.
+  const items = over ? allItems.filter((i) => i.label !== "RSVP contact") : allItems;
   return (
     <>
       <section id="invitation" className="relative scroll-mt-4 px-6 py-24">
@@ -23,7 +26,7 @@ export function Details({ settings }: { settings: EventSettings }) {
         <Floral className="absolute bottom-10 right-4 h-24 w-24 opacity-40 sm:h-32 sm:w-32" />
         <FadeIn className="mx-auto max-w-2xl text-center">
           <SectionTitle eyebrow="United by Love, Joined by Family" title="Love, Family & Tradition" />
-          <Typewriter text={settings.welcome_message} className="block whitespace-pre-line font-display text-xl leading-relaxed text-foreground/90 sm:text-2xl" />
+          <Typewriter text={over ? `With grateful hearts, our families thank you for celebrating the union of ${settings.couple_names}. We honoured love, family and tradition with ululation and shared blessings as two families became one.` : settings.welcome_message} className="block whitespace-pre-line font-display text-xl leading-relaxed text-foreground/90 sm:text-2xl" />
           <p className="mt-8 font-script text-4xl text-gold">{settings.couple_names}</p>
         </FadeIn>
       </section>
@@ -31,12 +34,12 @@ export function Details({ settings }: { settings: EventSettings }) {
       <CountdownBackground className="px-6 py-20">
         <div className="mx-auto max-w-3xl">
           <FadeIn>
-            <SectionTitle eyebrow="Counting down" title="Until We Celebrate" light />
+            <SectionTitle eyebrow={over ? "What a day" : "Counting down"} title={over ? "We Celebrated" : "Until We Celebrate"} light />
           </FadeIn>
           <VoteDayBanner />
           <Countdown iso={settings.event_datetime} />
-          <p className="mt-4 text-center text-xs text-ivory/80">South Africa Standard Time (Johannesburg)</p>
-          <FadeIn delay={0.15} className="mt-8 flex justify-center">
+          <p className="mt-4 text-center text-xs text-ivory/80">{over ? `Celebrated on ${date}` : "South Africa Standard Time (Johannesburg)"}</p>
+          {!over && <FadeIn delay={0.15} className="mt-8 flex justify-center">
             <button
               type="button"
               onClick={() => downloadCalendarInvite(settings)}
@@ -45,14 +48,14 @@ export function Details({ settings }: { settings: EventSettings }) {
               <CalendarPlus className="h-4 w-4 text-gold" aria-hidden="true" />
               Download calendar invitation
             </button>
-          </FadeIn>
+          </FadeIn>}
         </div>
       </CountdownBackground>
 
       <section className="px-6 py-24">
         <div className="mx-auto max-w-4xl">
           <FadeIn>
-            <SectionTitle eyebrow="The details" title={settings.event_name} />
+            <SectionTitle eyebrow={over ? "How it was" : "The details"} title={settings.event_name} />
           </FadeIn>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map(({ icon: Icon, label, value, href }, i) => (
@@ -68,7 +71,7 @@ export function Details({ settings }: { settings: EventSettings }) {
                 </div>
               </FadeIn>
             ))}
-            <FadeIn delay={items.length * 0.08} className="h-full">
+            {!over && <FadeIn delay={items.length * 0.08} className="h-full">
               <a
                 href={mapsUrl(settings.venue)}
                 target="_blank"
@@ -78,7 +81,7 @@ export function Details({ settings }: { settings: EventSettings }) {
                 <Navigation className="h-6 w-6 text-gold" aria-hidden="true" />
                 <span className="text-sm uppercase tracking-[0.25em]">Get Directions</span>
               </a>
-            </FadeIn>
+            </FadeIn>}
           </div>
         </div>
       </section>
