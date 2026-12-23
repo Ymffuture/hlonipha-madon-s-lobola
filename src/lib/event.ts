@@ -175,3 +175,12 @@ export function computeStats(rows: Rsvp[]) {
     undecided: rows.filter((r) => r.attendance === "undecided").length,
   };
 }
+
+export const EVENT_DATE_ISO = "2026-12-22T10:30:00+02:00";
+
+/** True once the event's calendar day (Johannesburg) has ended. */
+export function isEventOver(iso: string = EVENT_DATE_ISO, now: number = Date.now()) {
+  const day = (v: number | string) =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(v));
+  return day(now) > day(iso);
+}
