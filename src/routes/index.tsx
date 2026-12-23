@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { applyTheme, eventSettingsQuery } from "@/lib/event";
+import { applyTheme, eventSettingsQuery, isEventOver } from "@/lib/event";
 import { Hero } from "@/components/invite/Hero";
 import { Details } from "@/components/invite/Details";
 import { RsvpForm } from "@/components/invite/RsvpForm";
@@ -13,9 +13,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "H & M — Hlonipha & Mcdon's Lobola Luncheon" },
-      { name: "description", content: "It's time to ululate! Join Hlonipha & Mcdon for their traditional Xitsonga Lobola Luncheon on 22 December 2026 in Xihoko Village, Tzaneen. RSVP online." },
-      { property: "og:title", content: "H & M — It's Time to Ululate" },
-      { property: "og:description", content: "Hlonipha & Mcdon's Lobola Luncheon · 22 December 2026 · Xihoko Village, Tzaneen. RSVP online." },
+      { name: "description", content: "It's time to ululate! Hlonipha & Mcdon celebrated their traditional Xitsonga Lobola Luncheon on 22 December 2026 in Xihoko Village, Tzaneen." },
+      { property: "og:title", content: "H & M — We Ululated!" },
+      { property: "og:description", content: "Hlonipha & Mcdon's Lobola Luncheon was celebrated on 22 December 2026 in Xihoko Village, Tzaneen." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -48,7 +48,7 @@ function Index() {
       {data && (
         <>
           <Details settings={data} />
-          <RsvpForm settings={data} />
+          {!isEventOver(data.event_datetime) && <RsvpForm settings={data} />}
         </>
       )}
       <Footer settings={data} />
